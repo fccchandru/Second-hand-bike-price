@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bike Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2b5876, #4e4376);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            text-align: left;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #4e4376;
+            outline: none;
+            box-shadow: 0 0 5px rgba(78,67,118,0.5);
+        }
+
+        button {
+            width: 100%;
+            background: #4e4376;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2b5876;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enter Bike Details</h2>
+        <form method="POST" action="/predict/">
+            {% csrf_token %}
+            
+            <label>Brand:</label>
+            <input type="text" name="brand" required>
+
+            <label>Year:</label>
+            <input type="number" name="year" min="2000" max="2025" required>
+
+            <label>Engine (cc):</label>
+            <input type="number" name="engine" required>
+
+            <label>Mileage (km/l):</label>
+            <input type="number" step="0.1" name="mileage" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+    </div>
+</body>
+</html>
